@@ -2,129 +2,128 @@
 
 Student: Soham Mundhe  
 Student ID: 25966209  
-Unit: Internet Programming
+Course: Internet Programming
 
-A single-page flashcard learning app built for an Internet Programming assignment. The project allows users to create, view, update, delete, search, and filter flashcards through a React frontend and a Node.js/Express/MongoDB backend.
+A single-page flashcard learning app for quick, engaging knowledge recall.
 
-## Project Overview
+---
 
-This project was designed as a realistic student CRUD application with a strong focus on:
+## 1. Project Overview
 
-- single-page application behavior
-- full database-backed CRUD operations
-- clean user flow for managing flashcards
-- polished presentation and usability
-- simple, maintainable project structure
+Flashcard Learning App is a web-based flashcard application designed to help users quickly capture, organise, and review bite-sized knowledge. Instead of static notes or long-form content, the app focuses on short prompts that can be flipped to reveal answers, making learning more interactive and lightweight.
 
-The app lets users:
+The core problem this project addresses is the friction in revisiting small pieces of information. Traditional note-taking tools are not optimised for quick recall. Flashcard Learning App simplifies this by turning knowledge into cards that are easy to browse, edit, and revisit in a seamless interface.
 
-- browse flashcards in a card grid
-- reveal answers
-- add new flashcards
-- edit existing flashcards
-- delete flashcards
-- search flashcards by question text
-- filter flashcards by topic and difficulty
+---
 
-## Tech Stack
+## 2. Technical Stack
 
-### Frontend
+The application is built using a full-stack JavaScript architecture:
 
-- React
-- Vite
-- Tailwind CSS
-- shadcn/ui
-- Lucide React
+**Frontend**
 
-### Backend
+* React (Single Page Application)
+* Vite (development and build tool)
+* Component-based architecture for dynamic UI updates
 
-- Node.js
-- Express
-- MongoDB Atlas
-- Mongoose
+**Styling**
 
-## Project Structure
+* Tailwind CSS
+* Custom UI system with consistent spacing, typography, and visual hierarchy
 
-```text
-Flashcard_app/
-  client/   React frontend
-  server/   Express + MongoDB backend
+**Backend**
+
+* Node.js with Express
+* RESTful API for flashcard operations
+
+**Database**
+
+* MongoDB Atlas (cloud database)
+* Mongoose for schema and data modelling
+
+**Routing & Data Flow**
+
+* Client-side routing handled within React (SPA behaviour)
+* API communication via HTTP requests between frontend and backend
+
+**Deployment (Local Setup)**
+
+* Frontend runs on `localhost:5173`
+* Backend runs on `localhost:5001`
+
+---
+
+## 3. Features
+
+* Create, edit, and delete flashcards (full CRUD functionality)
+* Reveal answers interactively within the same page
+* Dynamic search and filtering by topic and difficulty
+* Seamless single-page experience (no page reloads)
+* Responsive layout with structured card grid
+* Visual feedback for loading and error states
+* Clean and minimal UI with clear hierarchy
+* Seed script for generating sample flashcards
+* Modular component-based frontend architecture
+
+---
+
+## 4. Folder Structure
+
+The project is divided into two main parts: frontend (`client`) and backend (`server`).
+
+```
+FLASHCARD_APP/
+│
+├── client/                # React frontend
+│   ├── src/
+│   │   ├── components/    # UI components (cards, layout, dialogs)
+│   │   ├── services/      # API communication layer
+│   │   ├── App.jsx        # Main app structure
+│   │   └── main.jsx       # Entry point
+│   ├── public/
+│   └── index.html        # Single HTML file (SPA requirement)
+│
+├── server/                # Express backend
+│   ├── config/            # Database connection
+│   ├── controllers/       # Business logic
+│   ├── models/            # Mongoose schemas
+│   ├── routes/            # API routes
+│   ├── seeds/             # Sample data seeding script
+│   └── server.js          # Backend entry point
+│
+└── README.md
 ```
 
-### Frontend Highlights
+This structure separates concerns clearly, making the codebase easier to maintain and extend.
 
-- `client/src/App.jsx`
-  Main page container and state orchestration
-- `client/src/components/flashcard/`
-  Flashcard card, filters, dialogs, and feedback components
-- `client/src/services/flashcardService.js`
-  Frontend API layer for backend communication
+---
 
-### Backend Highlights
+## 5. Challenges & Learnings
 
-- `server/server.js`
-  Express app entry point
-- `server/config/db.js`
-  MongoDB connection setup
-- `server/models/Flashcard.js`
-  Flashcard schema/model
-- `server/controllers/flashcardController.js`
-  CRUD controller logic
-- `server/routes/flashcardRoutes.js`
-  Flashcard API routes
+Coming from a non-coding background, the biggest challenge was understanding how the frontend and backend actually communicate with each other. Initially, I could see the UI working, but I didn’t fully understand how data was being fetched, updated, or stored. It took time to grasp how API routes connect to controllers, and how those controllers interact with the database.
 
-## Features
+I also struggled with maintaining a consistent UI while adding functionality. Small changes in layout or component structure would sometimes break the design or cause unexpected behaviour. Through this, I learned the importance of structuring components properly and thinking in terms of reusable UI blocks rather than isolated elements.
 
-- Single-page app behavior
-- MongoDB-backed flashcard storage
-- Create flashcards
-- Read all flashcards
-- Update flashcards
-- Delete flashcards
-- Search and filter tools
-- Reveal/hide answer interaction
-- Friendly loading, success, and error states
-- Seed script for sample flashcards
+This project helped me move from just designing interfaces to actually understanding how they are built and connected to real data, which was a major shift in how I approach digital products.
 
-## CRUD Mapping
 
-| Operation | Frontend | Backend |
-|---|---|---|
-| Create | Add Flashcard dialog | `POST /api/flashcards` |
-| Read | Flashcard grid load on page open | `GET /api/flashcards` |
-| Update | Edit Flashcard dialog | `PUT /api/flashcards/:id` |
-| Delete | Delete confirmation dialog | `DELETE /api/flashcards/:id` |
+## 6. How to Run the Project
 
-Optional review route also exists:
-
-- `PATCH /api/flashcards/:id/review`
-
-## Setup Instructions
-
-### 1. Clone and open the project
+### 1. Clone the repository
 
 ```bash
-git clone <your-repo-url>
-cd Flashcard_app
+git clone <your-repo-link>
+cd FLASHCARD_APP
 ```
 
-### 2. Install frontend dependencies
+### 2. Setup backend
 
 ```bash
-cd client
+cd server
 npm install
 ```
 
-### 3. Install backend dependencies
-
-```bash
-cd ../server
-npm install
-```
-
-### 4. Configure backend environment variables
-
-Create `server/.env` and add:
+Create a `.env` file using `.env.example`:
 
 ```env
 PORT=5001
@@ -132,96 +131,33 @@ CLIENT_URL=http://localhost:5173
 MONGODB_URI=your_mongodb_connection_string
 ```
 
-### 5. Optional frontend environment variable
-
-Create `client/.env` if you want to set the API base URL explicitly:
-
-```env
-VITE_API_BASE_URL=http://localhost:5001/api
-```
-
-If omitted, the frontend already defaults to `http://localhost:5001/api`.
-
-## Running the App
-
-### Start the backend
+Run backend:
 
 ```bash
-cd server
 npm run dev
 ```
 
-### Start the frontend
+---
+
+### 3. Setup frontend
 
 ```bash
-cd client
+cd ../client
+npm install
 npm run dev
 ```
 
-Then open:
+---
 
-```text
-http://localhost:5173
-```
-
-## Seed Sample Flashcards
-
-To clear the current flashcards collection and insert sample data:
+### 4. (Optional) Seed sample data
 
 ```bash
-cd server
-npm run seed
+cd ../server
+node seeds/seedFlashcards.js
 ```
 
-## API Endpoints
+---
 
-### Health and base routes
+## 7. Summary
 
-- `GET /`
-- `GET /api/health`
-
-### Flashcard routes
-
-- `GET /api/flashcards`
-- `POST /api/flashcards`
-- `PUT /api/flashcards/:id`
-- `DELETE /api/flashcards/:id`
-- `PATCH /api/flashcards/:id/review`
-
-## Validation and Error Handling
-
-The backend includes:
-
-- required validation for question, answer, category
-- difficulty validation (`Easy`, `Medium`, `Hard`)
-- invalid MongoDB ID handling
-- JSON parse error handling
-- useful API error messages for frontend feedback
-
-## Current User Flow
-
-1. The frontend loads all flashcards from MongoDB through the backend API.
-2. Users can browse cards in the grid.
-3. Users can search or filter cards using the right-side control panel.
-4. Users can add, edit, or delete cards through dialogs.
-5. UI feedback appears for loading, success, and error states.
-
-## Submission Notes
-
-This project satisfies the core assignment requirements by providing:
-
-- SPA-like behavior
-- full CRUD operations with MongoDB
-- a clear and realistic business flow
-- a polished interface for a student assignment
-- separated frontend/backend structure
-
-## Future Improvements
-
-If the project were extended further, possible next steps would include:
-
-- mark cards as reviewed from the UI
-- review history and progress tracking
-- deck grouping
-- authentication
-- deployment
+Flashcard Learning App demonstrates a complete full-stack single-page application with a focus on smooth interaction, clean UI, and practical CRUD functionality. It combines frontend responsiveness with backend data persistence to create a simple but effective learning tool.
